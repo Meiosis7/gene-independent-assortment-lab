@@ -323,54 +323,119 @@ body.hide-ans .reveal-block{display:none}
 .mini-board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .mini-board div{border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px;font-weight:650;border:1px solid var(--line);background:#fff}
 .rev-case{margin-bottom:12px}
+.mobile-focus,.stage-key{display:none}
+/* Tablet and phone layouts use document scrolling rather than a clipped desktop frame. */
 @media (max-width:1200px){
-  .tool-grid,.t1,.t2{grid-template-columns:1fr}
+  .tool-grid,.t1,.t2{grid-template-columns:minmax(0,1fr)}
   .topbar{flex-wrap:wrap}
   body{align-items:flex-start}
-  .app{height:auto;max-height:none;min-height:calc(100vh - 40px)}
-  .workspace,.pane.on,.t1,.t2,.t3{flex:none}
-  .t1,.t2{min-width:0}
-  .stage-card{min-width:0}
+  .app,body.fs .app{height:auto;max-height:none;min-height:calc(100svh - 40px)}
+  .workspace,.pane.on,.t1,.t2,.t3{flex:none;min-width:0}
+  .stage-card,.side,.tool-card{min-width:0}
   .meiosis-wrap{flex:none;aspect-ratio:920/520}
   .side,.board-card,.sim-card,.subview{overflow:visible}
 }
 @media (max-width:700px){
-  body{padding:10px}
-  .app{min-height:calc(100vh - 20px);border-radius:16px}
-  .book-header{padding:10px 16px;font-size:13px}
-  .topbar{padding:16px 16px 0;gap:8px 12px}
-  .brand{flex:1 0 100%}
-  .brand h1{font-size:24px}
-  .tablist{margin-left:0;flex:1;min-width:0;gap:0}
-  .tab{padding:0 10px;font-size:14px}
-  .tools{margin-left:auto}
-  .iconbtn{padding:0 10px}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{padding:0;display:block;min-height:100svh}
+  .app,body.fs .app{width:100%;min-height:100svh;border:0;border-radius:0;box-shadow:none}
+  .book-header{display:flex;flex-wrap:wrap;gap:2px 10px;padding:12px 16px;font-size:13px}
+  .book-volume{font-size:12px;font-weight:600}
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:14px 16px 0;gap:10px}
+  .brand{grid-column:1;grid-row:1;gap:8px}
+  .brand h1{font-size:24px;line-height:1.35}
+  .brand .mark{font-size:12px;white-space:nowrap}
+  .tools{grid-column:2;grid-row:1;margin:0;padding:0}
+  .teach-badge,body.hide-ans .teach-badge{display:none!important}
+  .iconbtn{width:44px;padding:0}
   .iconbtn span{display:none}
-  .workspace{padding:16px 12px}
-  .stage-head{flex-wrap:wrap;align-items:flex-start;padding-inline:0}
-  .orient{justify-content:flex-start;gap:6px}
-  .orient .lbl{flex-basis:100%}
-  .obtn{padding-inline:12px;font-size:13px}
-  .transport{flex-wrap:wrap;gap:10px;padding-inline:0}
-  .slider-col{flex:1;min-width:0}
-  .slider-row{flex-wrap:wrap;gap:10px}
-  input[type=range].tl{flex:1;min-width:60px;width:auto}
-  .clock{min-width:0;font-size:12px}
-  .speed{flex-basis:100%;margin-left:0;justify-content:flex-end}
-  .board-card,.sim-card,.tool-card,.qcard{padding:16px 12px;min-width:0}
-  .punnett{grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px}
-  .pc{font-size:11px}
-  .geno-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .teach{margin-left:0}
+  .tablist{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;gap:0}
+  .tab{min-width:0;min-height:46px;padding:0 6px;font-size:14px}
+  .tab.active::after{left:12px;right:12px}
+  .workspace{padding:18px 14px max(24px,env(safe-area-inset-bottom))}
+  .t1,.t2,.tool-grid{gap:20px}
+  .stage-card{padding:0}
+  .stage-head{display:block;padding:0 0 12px}
+  .card h2{font-size:19px;line-height:1.45}
+  .stage-head h2 em{display:block;margin:3px 0 0;font-size:13px}
+  .orient{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+  .orient .lbl{grid-column:1/-1;font-size:13px}
+  .obtn{min-width:0;min-height:48px;padding:6px 8px;font-size:14px;border-radius:12px}
+  .mobile-focus{display:block;margin:0;padding:10px 12px;font-size:13px;line-height:1.6;color:var(--sage);background:var(--sage-soft);border-radius:12px 12px 0 0}
+  .meiosis-wrap{border-radius:0 0 16px 16px;min-height:165px}
+  .stage-svg .diagram-label,.stage-svg .diagram-annotations{display:none}
+  .stage-svg .allele-badge circle{r:23px;stroke-width:2px}
+  .stage-svg .allele-badge text{font-size:38px;font-weight:750}
+  .stage-svg .sister + .sister .allele-badge{display:none}
+  .stage-svg .gamete-label{font-size:26px}
+  .stage-svg .gamete-label-bg{height:40px;transform:translateY(-8px)}
+  .stage-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:8px 0 0;font-size:12px;color:var(--muted)}
+  .transport{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:10px;padding:14px 0 8px}
+  .playbtn{width:44px;height:44px;min-width:44px;margin-top:2px}
+  .slider-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:44px}
+  input[type=range].tl{width:100%;min-width:0;height:24px;margin:0;background:none;border-radius:0;touch-action:pan-y}
+  input[type=range].tl::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--sage) var(--p,0%),var(--line) var(--p,0%))}
+  input[type=range].tl::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
+  input[type=range].tl::-moz-range-track{height:4px;border-radius:99px;background:var(--line)}
+  input[type=range].tl::-moz-range-progress{height:4px;background:var(--sage)}
+  input[type=range].tl::-moz-range-thumb{width:22px;height:22px}
+  .clock{min-width:0;font-size:12px;line-height:1.45}
+  .clock small{font-size:11px}
+  .speed{grid-column:1/-1;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;margin:0;width:100%}
+  .sbtn{min-width:0;min-height:44px;padding:0 6px;font-size:13px}
+  .stages{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 0}
+  .stg{min-width:0;min-height:58px;padding:6px 1px 17px;font-size:11px;line-height:1.5;background:rgba(255,255,255,.6);border:1px solid var(--line)}
+  .stg.on{border-color:var(--sage-line);background:var(--sage-soft)}
+  .stg .flag{font-size:9px;font-style:normal;padding:0 3px;bottom:2px}
+  .side{gap:18px;padding:0}
+  .explain,.essence{font-size:15px;line-height:1.8}
+  .metric b{font-size:30px}
+  .gamete-sum{gap:8px}
+  .gcell{padding:12px 8px}
+  .parents{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+  .mode-btns{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:8px}
+  .mbtn{min-height:46px;padding:8px 10px;font-size:14px;overflow-wrap:anywhere}
+  .parent-chip{min-width:0;padding:8px;gap:6px;border-radius:12px;font-size:14px}
+  .parent-chip img{width:26px;height:26px;flex:none}
+  .parent-chip .geno{font-size:14px}
+  .board-card,.sim-card,.tool-card,.qcard{padding:16px 12px;min-width:0;border-radius:14px}
+  .punnett{flex:none;grid-template-columns:30px repeat(4,minmax(0,1fr));grid-template-rows:30px repeat(4,minmax(78px,auto));gap:4px;min-height:0}
+  .ph{font-size:11px}
+  .ph .dot{width:5px;height:5px;margin-right:2px;flex:none}
+  .pc{min-width:0;font-size:11px;border-radius:8px;gap:3px}
+  .pc .pg{font-size:11px;letter-spacing:-.4px;white-space:nowrap}
+  .pc img{width:23px;height:23px}
+  .pc .traits{display:none}
+  .legend-pheno{gap:5px;font-size:12px}
+  .legend-pheno span{padding:4px 7px}
+  .ratio-row{gap:6px}
+  .ratio-chip{padding:5px 8px;gap:4px;font-size:12px}
+  .ratio-chip img{width:18px;height:18px}
+  .geno-grid{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}
+  .sim-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sim-controls .mbtn{min-height:44px}
+  .barlab{flex-wrap:wrap;gap:4px}
+  .subbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .subtab,.teach{min-width:0;margin:0;padding:8px 6px;font-size:12px;min-height:46px;justify-content:center}
+  .pick-row:has(.pick){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pick{min-width:0;min-height:52px;padding:6px;font-size:14px}
+  .result-box{padding:12px 10px;font-size:14px;overflow-wrap:anywhere}
+  .result-box .row{gap:6px}
+  .chip-p{max-width:100%;font-size:12px;padding:6px 8px;overflow-wrap:anywhere}
+  .mini-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .mini-board div{min-width:0;padding:7px 1px;font-size:11px}
+  .qcard h3{font-size:17px;line-height:1.5}
+  .qcard p,.answer{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+  .qopt{padding:12px;font-size:14px;overflow-wrap:anywhere}
+  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
-
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 </style>
 </head>
 <body>
 <div class="app" id="app">
-  <header class="book-header">一生儿《高中生物一本通》· 必修 2《遗传与进化》
-  </header>
+  <header class="book-header"><span class="book-title">一生儿《高中生物一本通》</span><span class="book-volume"> · 必修 2《遗传与进化》</span></header>
   <header class="topbar">
     <div class="brand">
       <div class="crest" id="crest"></div>
@@ -400,17 +465,19 @@ body.hide-ans .reveal-block{display:none}
           <div class="stage-head">
             <div>
               <div class="kicker">YyRr · 一个精母细胞</div>
-              <h2>减数分裂与自由组合 <em>两种朝向</em></h2>
+              <h2>减数分裂与自由组合 <em>两种组合</em></h2>
             </div>
             <div class="orient">
-              <span class="lbl">减 I 中期朝向</span>
-              <button class="obtn on" id="oriA" type="button">朝向 A · YR / yr</button>
-              <button class="obtn" id="oriB" type="button">朝向 B · Yr / yR</button>
+              <span class="lbl">减 I 后期组合</span>
+              <button class="obtn on" id="oriA" type="button" aria-pressed="true">组合方式1</button>
+              <button class="obtn" id="oriB" type="button" aria-pressed="false">组合方式2</button>
             </div>
           </div>
+          <p class="mobile-focus" id="mobileFocus"></p>
           <div class="meiosis-wrap">
             <svg class="stage-svg" id="mei" viewBox="0 0 920 520" role="img" aria-label="自由组合减数分裂动态模拟"></svg>
           </div>
+          <p class="stage-key"><span>长染色体 Y / y · 颜色</span><span>短染色体 R / r · 形状</span></p>
           <div class="transport">
             <button class="playbtn" id="playBtn" aria-label="播放/暂停">
               <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -426,14 +493,14 @@ body.hide-ans .reveal-block{display:none}
                   <button type="button" class="sbtn" data-speed="fast">快</button>
                 </div>
               </div>
-              <div class="stages" id="stages">
+            </div>
+          </div>
+          <div class="stages" id="stages">
                 <button class="stg on" data-s="0">G1<br>复制前</button>
                 <button class="stg" data-s="1">S 期<br>DNA 复制</button>
-                <button class="stg" data-s="2">减 I 中期<br>两种朝向</button>
+                <button class="stg" data-s="2">减 I 中期<br>独立排列</button>
                 <button class="stg law" data-s="3">减 I 后期<br><i class="flag">自由组合</i></button>
-                <button class="stg" data-s="4">减 II · 配子</button>
-              </div>
-            </div>
+                <button class="stg" data-s="4">减 II<br>配子形成</button>
           </div>
         </div>
         <div class="side">
@@ -455,9 +522,9 @@ body.hide-ans .reveal-block{display:none}
           </div>
           <div class="card">
             <div class="kicker">本细胞产物 · 切勿记错</div>
-            <p class="explain" style="margin-top:6px;font-size:14.5px">一个精母细胞在一次减数分裂中，减 I 中期只有<strong>一种</strong>排列朝向，因此只产生<strong>2 种</strong>配子（各两个），不是直接产出 4 种。</p>
+            <p class="explain" style="margin-top:6px">一个精母细胞在一次减数分裂中，减 I 后期只采用<strong>一种</strong>组合方式，因此只产生<strong>2 种</strong>配子（各两个），不是直接产出 4 种。</p>
             <div class="gamete-sum" id="cellGametes"></div>
-            <p class="basis" id="poolNote">大量细胞中朝向 A、B 等概率 → 四种配子 1:1:1:1。</p>
+            <p class="basis" id="poolNote">大量细胞中组合方式1、2 等概率 → 四种配子 1:1:1:1。</p>
           </div>
         </div>
       </div>
@@ -646,6 +713,7 @@ function drawCentromere(g, dark, rx=6.5, ry=4.8){
   el("ellipse", {cx:0,cy:0,rx,ry,fill:dark,stroke:"#fff","stroke-width":1}, g);
 }
 function badge(parent, x, y, letter, dark){
+  parent = el("g", {class:"allele-badge"}, parent);
   el("circle", {cx:x,cy:y,r:9.5,fill:"#fff",stroke:dark,"stroke-width":1.6}, parent);
   el("text", {x, y, "text-anchor":"middle","dominant-baseline":"central","font-size":12,"font-weight":800,fill:dark,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, parent, letter);
 }
@@ -663,7 +731,7 @@ function drawX(parent, o){
     {dx: ox, dy: oy, angs:[ spread, 180+spread]}
   ];
   sisters.forEach(sis=>{
-    const sg = el("g", {transform:`translate(${sis.dx} ${sis.dy})`}, g);
+    const sg = el("g", {class:"sister", transform:`translate(${sis.dx} ${sis.dy})`}, g);
     sis.angs.forEach((ang, ai)=>{
       const ag = el("g", {transform:`rotate(${ang})`}, sg);
       el("path", {d:capsPath(arm, thick), fill:color, stroke:dark, "stroke-width":1, "stroke-linejoin":"round"}, ag);
@@ -713,9 +781,9 @@ const ALLELE = {
  */
 function polesForOrient(){
   if (orient==="A"){
-    return { left:["Y","R"], right:["y","r"], gametes:["YR","YR","yr","yr"], label:"朝向 A：同侧为 Y 与 R" };
+    return { left:["Y","R"], right:["y","r"], gametes:["YR","YR","yr","yr"], label:"组合方式1：同侧为 Y 与 R" };
   }
-  return { left:["Y","r"], right:["y","R"], gametes:["Yr","Yr","yR","yR"], label:"朝向 B：同侧为 Y 与 r" };
+  return { left:["Y","r"], right:["y","R"], gametes:["Yr","Yr","yR","yR"], label:"组合方式2：同侧为 Y 与 r" };
 }
 
 function layout(t){
@@ -779,7 +847,7 @@ function layout(t){
     L.envelope = lerp(0.35, 0, ease(u/0.3));
     L.caption = "减数第一次分裂 · 中期";
     L.captionSub = P.label + "（可切换对比）";
-    L.focus = {text:"看点：赤道板独立排列朝向（可切换 A / B）", tip:"看排列朝向", tipAt:{x:460,y:430}};
+    L.focus = {text:"看点：赤道板独立排列，决定后期的两种组合", tip:"独立排列", tipAt:{x:460,y:430}};
     const from = {
       Y:{x:350,y:175}, y:{x:555,y:180}, R:{x:365,y:325}, r:{x:565,y:320}
     };
@@ -812,7 +880,7 @@ function layout(t){
       }
       L.equator = {x:460, y0:88, y1:428, op:polesOp};
       L.labels.push({x:460,y:478,text:"赤道板（竖虚线）· 同源染色体分列两极，两对独立排列",anchor:"middle",op:polesOp*0.9,size:13,fill:COL.muted});
-      L.labels.push({x:460,y:42,text:orient==="A"?"朝向 A：左侧 Y+R，右侧 y+r":"朝向 B：左侧 Y+r，右侧 y+R",anchor:"middle",op:polesOp,size:14,fill:COL.gold});
+      L.labels.push({x:460,y:42,text:orient==="A"?"组合方式1：左侧 Y+R，右侧 y+r":"组合方式2：左侧 Y+r，右侧 y+R",anchor:"middle",op:polesOp,size:14,fill:COL.gold});
     }
   }
 
@@ -1029,9 +1097,9 @@ function explainAt(t){
     pills:[["姐妹相同","go"],["等位基因未分离","no"],["为减数分裂准备","go"]]
   };
   if (s.id==="meta") return {
-    title:"减 I 中期 · 排列朝向",
-    text: `${P.label}。两对同源染色体在赤道板独立排列：非同源染色体的朝向彼此独立，因此存在两种等概率的排列。一个细胞此刻只能取其中一种朝向。`,
-    pills:[["两种朝向等概率","warn"],["本细胞仅一种","warn"],["尚未自由组合","no"]]
+    title:"减 I 中期 · 独立排列",
+    text: `${P.label}。两对同源染色体在赤道板独立排列：非同源染色体的排列方向彼此独立，因此存在两种等概率的排列。一个细胞此刻只能采用其中一种排列。`,
+    pills:[["两种排列等概率","warn"],["本细胞仅一种","warn"],["尚未自由组合","no"]]
   };
   if (s.id==="ana") return {
     title:"减 I 后期 · 自由组合",
@@ -1055,8 +1123,8 @@ function explainAt(t){
   };
   return {
     title:"配子形成",
-    text:`本细胞产生四个精细胞，但只有 2 种基因型：${P.gametes[0]} 与 ${P.gametes[2]}（各两个）。四种配子 1:1:1:1 来自大量精母细胞中朝向 A、B 两种排列的等概率汇总，而非一个细胞直接产出四种。`,
-    pills:[["一个细胞 ≠ 四种","warn"],["大量细胞 → 1:1:1:1","go"],["切换朝向对比","warn"]]
+    text:`本细胞产生四个精细胞，但只有 2 种基因型：${P.gametes[0]} 与 ${P.gametes[2]}（各两个）。四种配子 1:1:1:1 来自大量精母细胞中两种组合方式的等概率汇总，而非一个细胞直接产出四种。`,
+    pills:[["一个细胞 ≠ 四种","warn"],["大量细胞 → 1:1:1:1","go"],["切换组合对比","warn"]]
   };
 }
 
@@ -1111,7 +1179,7 @@ function renderMei(){
 
   L.labels.forEach(lb=>{
     el("text", {
-      x:lb.x,y:lb.y,"text-anchor":lb.anchor||"start",
+      class:"diagram-label", x:lb.x,y:lb.y,"text-anchor":lb.anchor||"start",
       "font-size":lb.size||13,"font-weight":lb.bold?750:600,
       fill:lb.fill||COL.muted, opacity:lb.op==null?1:lb.op,
       "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'
@@ -1122,37 +1190,39 @@ function renderMei(){
   if (L.groupMarks){
     L.groupMarks.forEach(g=>{
       el("rect", {x:g.x-54, y:g.y-78, width:108, height:156, rx:14, fill:"none", stroke:COL.gold, "stroke-width":2, "stroke-dasharray":"5 4", opacity:(g.op||1)*0.85}, svg);
-      el("rect", {x:g.x-36, y:g.y-12, width:72, height:24, rx:8, fill:"#3F5D4A", opacity:(g.op||1)*0.95}, svg);
-      el("text", {x:g.x, y:g.y+4, "text-anchor":"middle", "font-size":14, "font-weight":750, fill:"#FFFFFF", opacity:g.op||1, "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, g.label);
+      el("rect", {class:"gamete-label-bg", x:g.x-36, y:g.y-12, width:72, height:24, rx:8, fill:"#3F5D4A", opacity:(g.op||1)*0.95}, svg);
+      el("text", {class:"gamete-label", x:g.x, y:g.y+4, "text-anchor":"middle", "font-size":14, "font-weight":750, fill:"#FFFFFF", opacity:g.op||1, "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, g.label);
     });
   }
 
+  const annotations = el("g", {class:"diagram-annotations"}, svg);
   // focus tip callout (near action)
   if (L.focus && L.focus.tip && L.focus.tipAt){
     const tx = L.focus.tipAt.x, ty = L.focus.tipAt.y;
     const tw = Math.min(220, 16 + L.focus.tip.length*15);
     const bx = clamp(tx - tw/2, 16, 920-tw-16), by = clamp(ty - 52, 64, 400);
-    el("rect", {x:bx, y:by, width:tw, height:34, rx:10, fill:"#FFFFFF", stroke:"#E7E5E4", "stroke-width":1, opacity:0.98}, svg);
-    el("text", {x:bx+tw/2, y:by+22, "text-anchor":"middle", "font-size":14, "font-weight":650, fill:"#3F5D4A", "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, L.focus.tip);
+    el("rect", {x:bx, y:by, width:tw, height:34, rx:10, fill:"#FFFFFF", stroke:"#E7E5E4", "stroke-width":1, opacity:0.98}, annotations);
+    el("text", {x:bx+tw/2, y:by+22, "text-anchor":"middle", "font-size":14, "font-weight":650, fill:"#3F5D4A", "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, annotations, L.focus.tip);
     // small pointer
-    el("path", {d:`M ${tx} ${by+34} l -7 10 l 14 0 Z`, fill:COL.gold, opacity:0.9}, svg);
+    el("path", {d:`M ${tx} ${by+34} l -7 10 l 14 0 Z`, fill:COL.gold, opacity:0.9}, annotations);
   }
 
   // large focus banner (projector-readable) — top strip
   if (L.focus && L.focus.text){
-    el("line", {x1:36, y1:18, x2:36, y2:42, stroke:"#3F5D4A", "stroke-width":3, "stroke-linecap":"round"}, svg);
-    el("text", {x:48, y:36, "text-anchor":"start", "font-size":15, "font-weight":650, fill:"#1C1917", "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, L.focus.text);
+    el("line", {x1:36, y1:18, x2:36, y2:42, stroke:"#3F5D4A", "stroke-width":3, "stroke-linecap":"round"}, annotations);
+    el("text", {x:48, y:36, "text-anchor":"start", "font-size":15, "font-weight":650, fill:"#1C1917", "font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, annotations, L.focus.text);
   } else {
-    el("text", {x:24,y:28,"font-size":16,"font-weight":750,fill:COL.ink,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, L.caption);
-    el("text", {x:24,y:50,"font-size":12.5,"font-weight":600,fill:COL.muted,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, L.captionSub);
+    el("text", {x:24,y:28,"font-size":16,"font-weight":750,fill:COL.ink,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, annotations, L.caption);
+    el("text", {x:24,y:50,"font-size":12.5,"font-weight":600,fill:COL.muted,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, annotations, L.captionSub);
   }
 
   if (L.banner && L.banner.op>0.05){
     const bw = 560, bx = 460-bw/2, by = 456;
-    el("rect", {x:bx,y:by,width:bw,height:34,rx:10,fill:"#FFFFFF",opacity:L.banner.op*0.96, stroke:"#E7E5E4", "stroke-width":1}, svg);
-    el("text", {x:460,y:by+22,"text-anchor":"middle","font-size":13.5,"font-weight":650,fill:"#1C1917",opacity:L.banner.op,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, svg, L.banner.text);
+    el("rect", {x:bx,y:by,width:bw,height:34,rx:10,fill:"#FFFFFF",opacity:L.banner.op*0.96, stroke:"#E7E5E4", "stroke-width":1}, annotations);
+    el("text", {x:460,y:by+22,"text-anchor":"middle","font-size":13.5,"font-weight":650,fill:"#1C1917",opacity:L.banner.op,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, annotations, L.banner.text);
   }
 
+  $("#mobileFocus").textContent = L.focus ? L.focus.text : L.caption;
   const ex = explainAt(time);
   $("#capTitle").textContent = ex.title;
   $("#explain").textContent = ex.text;
@@ -1178,8 +1248,8 @@ function renderMei(){
     return `<div class="gcell"><img src="${p.img}" alt="${p.name}"><strong>${g}</strong><span>${p.name} · 本细胞 2 个</span></div>`;
   }).join("");
   $("#poolNote").textContent = orient==="A"
-    ? "朝向 A 得 YR、yr。切换朝向 B 得 Yr、yR。大量细胞汇总 → YR:Yr:yR:yr = 1:1:1:1。"
-    : "朝向 B 得 Yr、yR。切换朝向 A 得 YR、yr。大量细胞汇总 → YR:Yr:yR:yr = 1:1:1:1。";
+    ? "组合方式1 得 YR、yr。切换组合方式2 得 Yr、yR。大量细胞汇总 → YR:Yr:yR:yr = 1:1:1:1。"
+    : "组合方式2 得 Yr、yR。切换组合方式1 得 YR、yr。大量细胞汇总 → YR:Yr:yR:yr = 1:1:1:1。";
 
   const tl = $("#tl");
   tl.value = time;
@@ -1210,6 +1280,9 @@ function cancelTween(){
 /** 步骤切换：从当前时刻插值到目标（可倒放），约 1.2–2.2s */
 function animateTo(target, durMs){
   target = clamp(target, 0, 1000);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    pauseMei(); cancelTween(); tweenQueue = null; setTime(target); return;
+  }
   pauseMei();
   const from = time;
   if (Math.abs(target - from) < 0.8){ setTime(target); return; }
@@ -1281,11 +1354,15 @@ $$(".sbtn[data-speed]").forEach(b=>b.addEventListener("click", ()=>{
   $$(".sbtn[data-speed]").forEach(x=>x.classList.toggle("on", x.dataset.speed===k));
 }));
 function setOrient(o){
+  pauseMei();
+  cancelTween();
+  tweenQueue = null;
   orient = o;
   $("#oriA").classList.toggle("on", o==="A");
   $("#oriB").classList.toggle("on", o==="B");
-  if (time < STAGES[2].t0) animateTo(STAGE_VIEW[2]);
-  else renderMei();
+  $("#oriA").setAttribute("aria-pressed", o==="A" ? "true" : "false");
+  $("#oriB").setAttribute("aria-pressed", o==="B" ? "true" : "false");
+  animateTo(STAGE_VIEW[3], 650);
 }
 $("#oriA").addEventListener("click", ()=>setOrient("A"));
 $("#oriB").addEventListener("click", ()=>setOrient("B"));
@@ -1743,7 +1820,7 @@ function renderTraps(){
       <button class="qopt" data-v="1" type="button">A. 2 种</button>
       <button class="qopt" data-v="2" type="button">B. 4 种</button>
     </div>
-    ${answerBlock("t1", `<strong>解析：</strong>减 I 中期只有一种朝向，一个细胞只产 <b>2 种</b>配子。四种配子来自群体中朝向 A、B 的汇总。`)}
+    ${answerBlock("t1", `<strong>解析：</strong>减 I 后期采用一种组合方式，一个细胞只产 <b>2 种</b>配子。四种配子来自群体中组合方式1、2 的汇总。`)}
   `)}
   ${qCard(`
     <div class="kicker">易错 2 · 与分离定律</div>
@@ -1800,7 +1877,11 @@ if (q.get("fresh")==="1"){ /* no persisted state */ }
 if (q.get("mode")==="test") mode="test";
 if (q.get("tab")) setTab(clamp(+q.get("tab"),1,3));
 if (q.get("hide")==="1"){ teach=true; $("#teach").checked=true; updateTeachVis(); }
-if (q.get("ori")==="B") setOrient("B");
+if (q.get("ori")==="B"){
+  orient="B";
+  $("#oriA").classList.remove("on"); $("#oriB").classList.add("on");
+  $("#oriA").setAttribute("aria-pressed","false"); $("#oriB").setAttribute("aria-pressed","true");
+}
 if (q.get("t")!=null) setTime(clamp(+q.get("t"),0,1000));
 else setTime(0);
 if (q.get("sub")) { sub=clamp(+q.get("sub"),1,3); }
