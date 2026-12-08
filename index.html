@@ -323,139 +323,273 @@ body.hide-ans .reveal-block{display:none}
 .mini-board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .mini-board div{border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px;font-weight:650;border:1px solid var(--line);background:#fff}
 .rev-case{margin-bottom:12px}
-.mobile-focus,.stage-key{display:none}
-/* Tablet and phone layouts use document scrolling rather than a clipped desktop frame. */
-@media (max-width:1200px){
-  .tool-grid,.t1,.t2{grid-template-columns:minmax(0,1fr)}
-  .topbar{flex-wrap:wrap}
-  body{align-items:flex-start}
-  .app,body.fs .app{height:auto;max-height:none;min-height:calc(100svh - 40px)}
-  .workspace,.pane.on,.t1,.t2,.t3{flex:none;min-width:0}
-  .stage-card,.side,.tool-card{min-width:0}
-  .meiosis-wrap{flex:none;aspect-ratio:920/520}
-  .side,.board-card,.sim-card,.subview{overflow:visible}
+/* An editorial laboratory: quiet paper, clear type and a generous drawing surface. */
+:root{--bg:#F5F3EE;--ink:#263C33;--muted:#7B847A;--soft:#9DA59A;--line:#E3E6DE;--line2:#F3F5F0;--sage:#315D49;--sage-soft:#EAF0E7;--sage-line:#C8D6C4;--card:#FFFEFB}
+body{display:block;padding:0;background:var(--bg);background-image:none;min-height:100vh}
+body::before{display:none}
+.app{width:min(1420px,calc(100% - 80px));height:auto;max-height:none;min-height:100vh;margin:0 auto;padding:28px 0 50px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible}
+body.fs .app{width:100%;height:auto;max-height:none;min-height:100vh;padding:24px 32px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.book-header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:0;border:0;background:transparent;color:var(--ink);line-height:1.6;font-size:14px;font-weight:650}
+.book-volume{color:var(--muted);font-size:12px;font-weight:450}
+.header-note{font-family:var(--mono);font-size:10px;letter-spacing:.15em;white-space:nowrap;color:var(--muted)}
+.topbar{position:relative;display:flex;align-items:center;gap:24px;padding:32px 0 26px;border:0}
+.brand{display:block;min-width:0}
+.eyebrow{margin:0 0 10px;color:var(--sage);font-family:var(--mono);font-size:10px;letter-spacing:.16em;font-weight:550}
+.brand h1{font-family:"Songti SC","Noto Serif SC","STSong",serif;font-size:clamp(32px,3.7vw,52px);font-weight:550;letter-spacing:.03em;line-height:1.3}
+.hero-desc{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+.tools{margin-left:auto;align-self:flex-start;padding-top:18px}
+.iconbtn{background:transparent;border-color:#D4DBD0;min-height:42px;font-size:12px;font-weight:500}
+.chapter-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #D8DFD3;gap:20px}
+.tablist{margin:0;gap:30px}
+.tab{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 0 14px;font-size:14px;font-weight:500;color:var(--muted)}
+.tab-number{font-family:var(--mono);font-size:10px;opacity:.55}
+.tab.active{color:var(--sage);font-weight:650}
+.tab.active::after{left:0;right:0;bottom:-1px;height:2px}
+.nav-note{margin:0 0 12px;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.workspace{padding:26px 0 0;min-width:0}
+.pane.on,.t1,.t2,.t3{flex:none;min-width:0}
+.t1{grid-template-columns:minmax(0,1.8fr) minmax(300px,.84fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:none}
+.stage-card{display:flex;min-width:0;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:24px}
+.stage-head{display:block;padding:0 0 18px}
+.kicker{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:550}
+.card h2{font-size:22px;font-weight:550;line-height:1.5;letter-spacing:-.02em}
+.stage-head h2{margin-top:6px}
+.stage-intro{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.orient{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;justify-content:stretch}
+.orient .lbl{grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:450}
+.obtn{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:10px 16px;border-radius:13px;background:#FAFBF8;border:1px solid var(--line);font-weight:550;font-size:14px}
+.obtn::after{content:"";width:7px;height:7px;flex:none;border:1px solid #B6C5B2;border-radius:50%;margin-left:auto}
+.obtn.on{border-color:#91AC85;background:#F0F5EC;color:var(--sage)}
+.obtn.on::after{background:var(--sage);border-color:var(--sage)}
+.option-index{font-family:var(--mono);font-size:11px;opacity:.45}
+.option-copy{display:block;line-height:1.55}
+.option-copy small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.06em}
+.mobile-focus{display:block;margin:0;padding:10px 13px;background:#F1F5EF;border-radius:12px 12px 0 0;font-size:12px;line-height:1.6;color:#5A7155}
+.meiosis-wrap{flex:none;width:100%;aspect-ratio:820/460;min-height:0;border:1px solid #EDF0E8;border-top:0;border-radius:0 0 14px 14px;background:#fff}
+.stage-svg .diagram-label,.stage-svg .diagram-annotations,.stage-svg .chromatid-badge{display:none}
+.stage-svg .allele-badge circle{r:19px;stroke-width:1.5px}
+.stage-svg .allele-badge text{font-size:30px;font-weight:650}
+.stage-svg .mobile-sister-badge{display:inline}
+.stage-svg .mobile-sister-badge .allele-badge circle{r:19px}
+.stage-svg .mobile-sister-badge .allele-badge text{font-size:32px}
+.stage-svg .gamete-label{font-size:25px}
+.stage-svg .gamete-label-bg{height:40px;transform:translateY(-8px)}
+.stage-key{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;margin:12px 0 0;font-size:10px;line-height:1.7;color:var(--muted)}
+.stage-key span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;background:#597F6B;vertical-align:middle}
+.stage-key span:nth-child(2)::before{background:#8D718F}
+.stage-key #copyHint{flex-basis:100%;text-align:center;color:#7C8C75;font-size:10px}
+.stage-key #copyHint::before{display:none}
+.transport{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 0 14px}
+.playbtn{width:120px;min-width:120px;height:42px;padding:0 14px;border-radius:9px;background:var(--sage);color:#fff;border-color:var(--sage);gap:8px}
+.playbtn:hover{background:#244735;color:#fff}
+.playbtn svg{width:15px;height:15px;flex:none}
+.play-label{font-size:12px;white-space:nowrap}
+.slider-col{min-width:0}
+.slider-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+input[type=range].tl{width:100%;min-width:0;height:24px;margin:0;background:none;border-radius:0;touch-action:pan-y}
+input[type=range].tl::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:linear-gradient(90deg,var(--sage) var(--p,0%),#DFE5DA var(--p,0%))}
+input[type=range].tl::-webkit-slider-thumb{width:15px;height:15px;margin-top:-6px;border-width:2px}
+input[type=range].tl::-moz-range-track{height:3px;background:#DFE5DA}
+input[type=range].tl::-moz-range-progress{height:3px;background:var(--sage)}
+.clock{min-width:74px;font-size:11px;font-weight:550;line-height:1.5}
+.clock small{font-size:10px;color:var(--muted)}
+.speed{gap:3px;margin:0;padding:3px;border:1px solid var(--line);border-radius:8px;background:#F6F8F3}
+.speed .slbl{display:none}
+.sbtn{min-width:36px;min-height:30px;padding:0 8px;border:0;border-radius:5px;font-size:11px;font-weight:450;background:transparent;color:var(--muted)}
+.sbtn.on{background:#fff;color:var(--sage);box-shadow:0 1px 4px #243C3310}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:0;border-top:1px solid var(--line)}
+.stg{min-width:0;min-height:62px;padding:13px 3px 15px;border-radius:0;background:transparent;font-size:11px;font-weight:450;color:#9BA598;line-height:1.55}
+.stg.on{color:var(--sage);font-weight:650;background:linear-gradient(#F0F5EC,transparent)}
+.stg:hover{background:#F3F6EF}
+.stg .flag{bottom:0;font-size:8px;padding:0 4px;font-style:normal;border:0;border-radius:3px;background:#EDF3E8}
+.side{display:flex;gap:16px;overflow:visible;padding:0;min-width:0}
+.side .card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.side .card + .card{padding-top:22px;border:1px solid var(--line);border-radius:18px}
+.side .live-card h2{margin-top:8px!important;font-size:21px!important}
+.side .law-card{background:#EAF0E5;border-color:#DEE7D7}
+.side .law-card + .card{border-color:var(--line)}
+.explain{font-size:13px;line-height:1.95;margin:10px 0 0;color:#5B6D5E}
+.essence{margin-top:10px;border:0;padding:0;font-size:13px;line-height:1.95;color:#496044}
+.pillrow{gap:5px;margin-top:12px}
+.pill{font-size:9px;padding:3px 6px;border-radius:4px;font-weight:450}
+.pill.warn{color:#8A774F;background:#F6F1E4;border-color:#EDE4CD}
+.counts{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);gap:6px}
+.metric b{font-family:var(--mono);font-size:27px;font-weight:450;letter-spacing:-.05em}
+.metric span{font-size:10px;margin-top:7px;font-weight:450}
+.basis{font-size:10px;line-height:1.8;color:#8A9684}
+.gamete-sum{gap:8px;margin-top:14px}
+.gcell{display:flex;flex-direction:column;align-items:center;padding:14px 6px;background:#F5F7F1;border:0;border-radius:10px}
+.gcell img{width:38px;height:38px;border:0;margin-bottom:7px}
+.gcell strong{font-size:16px;font-weight:550}
+.gcell span{font-size:10px;line-height:1.5;margin-top:5px}
+.t2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.parents{padding:0 0 6px;gap:14px}
+.mbtn{border-radius:10px;font-size:13px;font-weight:500;min-height:44px}
+.parent-chip{border-radius:10px;font-size:13px;background:var(--card)}
+.board-card,.sim-card{padding:24px;overflow:visible}
+.board-card h2,.sim-card h2{margin:6px 0 12px}
+.pc{border-radius:9px;min-height:68px;font-size:12px}
+.punnett{grid-template-columns:36px repeat(4,minmax(0,1fr));grid-template-rows:28px repeat(4,minmax(68px,1fr));min-height:0;flex:none;gap:6px}
+.ratio-chip{border-radius:6px;font-weight:450;font-size:11px}
+.legend-pheno span{border-radius:5px;font-size:11px;font-weight:450}
+.geno-grid{font-size:11px;gap:5px}
+.geno-grid div{border-radius:6px;padding:7px;background:#F7F9F4}
+.field{border-radius:12px;background:#FAFBF8;max-height:240px}
+.split-box{font-size:12px;line-height:1.9;border-radius:9px;background:#F7F9F4}
+.barlab{font-size:11px;flex-wrap:wrap;gap:5px}
+.subbar{gap:8px;margin-bottom:8px}
+.subtab,.teach{font-size:12px;border-radius:9px;font-weight:500}
+.subview{overflow:visible}
+.tool-grid{grid-template-columns:1fr 1fr;gap:20px}
+.tool-card,.qcard{padding:24px}
+.pick{min-height:48px;border-radius:8px;font-weight:500;font-size:13px}
+.result-box{padding:14px;font-size:13px;line-height:1.9;border-radius:10px;background:#FAFBF8}
+.chip-p{font-size:11px;border-radius:6px;padding:5px 8px;font-weight:450}
+.qcard h3{font-size:19px;font-weight:550;line-height:1.6}
+.qcard p,.answer{font-size:13px;line-height:1.95}
+.qopt{border-radius:9px;font-size:13px}
+.answer{border-radius:10px;background:#F7F9F4}
+.unveil{border-radius:8px;font-size:12px;font-weight:500}
+.tip{font-size:11px;line-height:1.8}
+.lab-footer{display:flex;justify-content:space-between;gap:16px;padding-top:26px;margin-top:26px;border-top:1px solid var(--line);color:#9BA494;font-size:10px;line-height:1.8}
+@media(max-width:1120px){
+ .app{width:calc(100% - 48px)}
+ .t1{grid-template-columns:minmax(0,1fr)}
+ .side{display:grid;grid-template-columns:1fr 1fr}
+ .side .products-card{grid-column:1/-1}
+ .products-card .gamete-sum{max-width:380px}
+ .t2,.tool-grid{grid-template-columns:minmax(0,1fr)}
+ .transport{grid-template-columns:120px minmax(0,1fr) auto}
 }
-@media (max-width:700px){
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{padding:0;display:block;min-height:100svh}
-  .app,body.fs .app{width:100%;min-height:100svh;border:0;border-radius:0;box-shadow:none}
-  .book-header{display:flex;flex-wrap:wrap;gap:2px 10px;padding:12px 16px;font-size:13px}
-  .book-volume{font-size:12px;font-weight:600}
-  .topbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:14px 16px 0;gap:10px}
-  .brand{grid-column:1;grid-row:1;gap:8px}
-  .brand h1{font-size:24px;line-height:1.35}
-  .brand .mark{font-size:12px;white-space:nowrap}
-  .tools{grid-column:2;grid-row:1;margin:0;padding:0}
-  .teach-badge,body.hide-ans .teach-badge{display:none!important}
-  .iconbtn{width:44px;padding:0}
-  .iconbtn span{display:none}
-  .tablist{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;gap:0}
-  .tab{min-width:0;min-height:46px;padding:0 6px;font-size:14px}
-  .tab.active::after{left:12px;right:12px}
-  .workspace{padding:18px 14px max(24px,env(safe-area-inset-bottom))}
-  .t1,.t2,.tool-grid{gap:20px}
-  .stage-card{padding:0}
-  .stage-head{display:block;padding:0 0 12px}
-  .card h2{font-size:19px;line-height:1.45}
-  .stage-head h2 em{display:block;margin:3px 0 0;font-size:13px}
-  .orient{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-  .orient .lbl{grid-column:1/-1;font-size:13px}
-  .obtn{min-width:0;min-height:48px;padding:6px 8px;font-size:14px;border-radius:12px}
-  .mobile-focus{display:block;margin:0;padding:10px 12px;font-size:13px;line-height:1.6;color:var(--sage);background:var(--sage-soft);border-radius:12px 12px 0 0}
-  .meiosis-wrap{border-radius:0 0 16px 16px;min-height:165px}
-  .stage-svg .diagram-label,.stage-svg .diagram-annotations{display:none}
-  .stage-svg .allele-badge circle{r:23px;stroke-width:2px}
-  .stage-svg .allele-badge text{font-size:38px;font-weight:750}
-  .stage-svg .sister + .sister .allele-badge{display:none}
-  .stage-svg .gamete-label{font-size:26px}
-  .stage-svg .gamete-label-bg{height:40px;transform:translateY(-8px)}
-  .stage-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:8px 0 0;font-size:12px;color:var(--muted)}
-  .transport{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:10px;padding:14px 0 8px}
-  .playbtn{width:44px;height:44px;min-width:44px;margin-top:2px}
-  .slider-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:44px}
-  input[type=range].tl{width:100%;min-width:0;height:24px;margin:0;background:none;border-radius:0;touch-action:pan-y}
-  input[type=range].tl::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,var(--sage) var(--p,0%),var(--line) var(--p,0%))}
-  input[type=range].tl::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
-  input[type=range].tl::-moz-range-track{height:4px;border-radius:99px;background:var(--line)}
-  input[type=range].tl::-moz-range-progress{height:4px;background:var(--sage)}
-  input[type=range].tl::-moz-range-thumb{width:22px;height:22px}
-  .clock{min-width:0;font-size:12px;line-height:1.45}
-  .clock small{font-size:11px}
-  .speed{grid-column:1/-1;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;margin:0;width:100%}
-  .sbtn{min-width:0;min-height:44px;padding:0 6px;font-size:13px}
-  .stages{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 0}
-  .stg{min-width:0;min-height:58px;padding:6px 1px 17px;font-size:11px;line-height:1.5;background:rgba(255,255,255,.6);border:1px solid var(--line)}
-  .stg.on{border-color:var(--sage-line);background:var(--sage-soft)}
-  .stg .flag{font-size:9px;font-style:normal;padding:0 3px;bottom:2px}
-  .side{gap:18px;padding:0}
-  .explain,.essence{font-size:15px;line-height:1.8}
-  .metric b{font-size:30px}
-  .gamete-sum{gap:8px}
-  .gcell{padding:12px 8px}
-  .parents{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
-  .mode-btns{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:8px}
-  .mbtn{min-height:46px;padding:8px 10px;font-size:14px;overflow-wrap:anywhere}
-  .parent-chip{min-width:0;padding:8px;gap:6px;border-radius:12px;font-size:14px}
-  .parent-chip img{width:26px;height:26px;flex:none}
-  .parent-chip .geno{font-size:14px}
-  .board-card,.sim-card,.tool-card,.qcard{padding:16px 12px;min-width:0;border-radius:14px}
-  .punnett{flex:none;grid-template-columns:30px repeat(4,minmax(0,1fr));grid-template-rows:30px repeat(4,minmax(78px,auto));gap:4px;min-height:0}
-  .ph{font-size:11px}
-  .ph .dot{width:5px;height:5px;margin-right:2px;flex:none}
-  .pc{min-width:0;font-size:11px;border-radius:8px;gap:3px}
-  .pc .pg{font-size:11px;letter-spacing:-.4px;white-space:nowrap}
-  .pc img{width:23px;height:23px}
-  .pc .traits{display:none}
-  .legend-pheno{gap:5px;font-size:12px}
-  .legend-pheno span{padding:4px 7px}
-  .ratio-row{gap:6px}
-  .ratio-chip{padding:5px 8px;gap:4px;font-size:12px}
-  .ratio-chip img{width:18px;height:18px}
-  .geno-grid{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}
-  .sim-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .sim-controls .mbtn{min-height:44px}
-  .barlab{flex-wrap:wrap;gap:4px}
-  .subbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .subtab,.teach{min-width:0;margin:0;padding:8px 6px;font-size:12px;min-height:46px;justify-content:center}
-  .pick-row:has(.pick){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .pick{min-width:0;min-height:52px;padding:6px;font-size:14px}
-  .result-box{padding:12px 10px;font-size:14px;overflow-wrap:anywhere}
-  .result-box .row{gap:6px}
-  .chip-p{max-width:100%;font-size:12px;padding:6px 8px;overflow-wrap:anywhere}
-  .mini-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-  .mini-board div{min-width:0;padding:7px 1px;font-size:11px}
-  .qcard h3{font-size:17px;line-height:1.5}
-  .qcard p,.answer{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
-  .qopt{padding:12px;font-size:14px;overflow-wrap:anywhere}
-  button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:680px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .app,body.fs .app{width:100%;padding:18px 16px max(28px,env(safe-area-inset-bottom));margin:0;min-height:100svh}
+ .site-header{padding-bottom:15px;gap:0}
+ .book-header{font-size:12px;gap:0 6px}
+ .book-title{flex-basis:100%;font-size:14px}
+ .book-volume{font-size:11px}
+ .header-note{font-size:8px;letter-spacing:.08em;margin-left:12px;line-height:1.8;white-space:normal;max-width:70px;text-align:right}
+ .topbar{display:block;padding:26px 0 22px}
+ .brand h1{font-size:32px;letter-spacing:.02em}
+ .eyebrow{font-size:8px;margin-bottom:8px}
+ .hero-desc{font-size:13px;line-height:1.9;max-width:310px;margin-top:9px}
+ .tools{display:none}
+ .chapter-nav{display:block}
+ .tablist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:16px}
+ .tab{justify-content:center;gap:6px;font-size:14px;padding:0 0 12px;min-height:42px}
+ .tab-number{font-size:9px}
+ .nav-note{display:none}
+ .workspace{padding-top:18px}
+ .t1,.t2,.tool-grid{gap:16px}
+ .stage-card{padding:16px 12px 12px;border-radius:17px}
+ .stage-head{padding-bottom:12px}
+ .stage-head h2{font-size:20px;margin-top:5px}
+ .stage-intro{font-size:12px;line-height:1.8}
+ .kicker{font-size:10px;letter-spacing:.08em}
+ .orient{gap:7px;margin-top:14px}
+ .orient .lbl{font-size:12px}
+ .obtn{gap:8px;min-width:0;min-height:59px;padding:8px 10px;font-size:14px;border-radius:10px}
+ .option-index{font-size:9px}
+ .option-copy small{font-size:11px}
+ .obtn::after{width:5px;height:5px}
+ .mobile-focus{font-size:12px;padding:8px 10px;line-height:1.8}
+ .meiosis-wrap{aspect-ratio:820/460;border-radius:0 0 11px 11px}
+ .stage-key{gap:3px 10px;font-size:11px;margin-top:8px}
+ .stage-key #copyHint{font-size:11px}
+ .transport{grid-template-columns:1fr auto;gap:12px;padding:15px 0 9px}
+ .playbtn{width:114px;min-width:114px;min-height:44px;border-radius:8px;font-size:11px}
+ .play-label{font-size:12px}
+ .speed{grid-column:2;grid-row:1;padding:2px;gap:0}
+ .sbtn{min-width:32px;min-height:40px;font-size:12px;padding:0 7px}
+ .slider-col{grid-column:1/-1;grid-row:2}
+ .slider-row{grid-template-columns:minmax(0,1fr) 75px;gap:12px}
+ .clock{font-size:12px;min-width:0}
+ .clock small{font-size:10px}
+ input[type=range].tl{height:28px}
+ input[type=range].tl::-webkit-slider-thumb{width:21px;height:21px;margin-top:-9px}
+ input[type=range].tl::-moz-range-thumb{width:19px;height:19px}
+ .stg{font-size:11px;min-height:61px;padding:12px 1px 15px;line-height:1.7}
+ .stg .flag{font-size:9px;padding:0 2px}
+ .side{display:flex;gap:12px}
+ .side .card,.side .card + .card{padding:18px;border-radius:15px}
+ .side .live-card h2{font-size:21px!important}
+ .explain,.essence{font-size:15px;line-height:1.95}
+ .metric b{font-size:32px}
+ .metric span{font-size:12px}
+ .basis{font-size:12px}
+ .gcell strong{font-size:18px}
+ .gcell span{font-size:11px}
+ .parents{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+ .mode-btns{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:8px}
+ .mbtn{min-height:44px;padding:9px;font-size:12px;overflow-wrap:anywhere}
+ .parent-chip{min-width:0;padding:8px;gap:5px;font-size:12px}
+ .parent-chip img{width:24px;height:24px;flex:none}
+ .parent-chip .geno{font-size:13px}
+ .board-card,.sim-card,.tool-card,.qcard{padding:18px 12px;min-width:0;border-radius:15px}
+ .card h2{font-size:20px}
+ .punnett{grid-template-columns:25px repeat(4,minmax(0,1fr));grid-template-rows:28px repeat(4,minmax(74px,auto));gap:4px}
+ .pc{font-size:10px;min-width:0;border-radius:6px;gap:3px}
+ .pc .pg{font-size:10px;white-space:nowrap;letter-spacing:-.5px}
+ .pc img{width:23px;height:23px}
+ .pc .traits{display:none}
+ .ph{font-size:10px}
+ .ph .dot{width:4px;height:4px;margin-right:2px;flex:none}
+ .legend-pheno{gap:4px}
+ .legend-pheno span{font-size:10px;padding:4px 6px}
+ .ratio-row{gap:5px}
+ .ratio-chip{font-size:10px;padding:5px 6px;gap:4px}
+ .ratio-chip img{width:16px;height:16px}
+ .geno-grid{grid-template-columns:repeat(2,minmax(0,1fr));font-size:10px}
+ .sim-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .sim-controls .mbtn{min-height:44px;font-size:12px}
+ .subbar{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .subtab,.teach{min-width:0;margin:0;padding:8px 5px;min-height:44px;font-size:12px;justify-content:center}
+ .pick-row:has(.pick){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .pick{min-width:0;min-height:50px;font-size:13px;padding:6px}
+ .result-box{font-size:12px;padding:12px 10px;overflow-wrap:anywhere}
+ .chip-p{max-width:100%;font-size:10px;padding:5px 6px;overflow-wrap:anywhere}
+ .mini-board{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .mini-board div{min-width:0;font-size:10px;padding:7px 1px}
+ .qcard h3{font-size:17px}
+ .qcard p,.answer{font-size:14px;overflow-wrap:anywhere}
+ .qopt{font-size:14px;padding:12px;overflow-wrap:anywhere}
+ .lab-footer{margin-top:22px;padding-top:18px;display:block;font-size:9px}
+ .lab-footer span{display:block;margin-bottom:4px}
+ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 </style>
 </head>
 <body>
 <div class="app" id="app">
-  <header class="book-header"><span class="book-title">一生儿《高中生物一本通》</span><span class="book-volume"> · 必修 2《遗传与进化》</span></header>
-  <header class="topbar">
+  <header class="site-header">
+    <div class="book-header"><span class="book-title">一生儿《高中生物一本通》</span><span class="book-volume">必修 2 · 遗传与进化</span></div>
+    <span class="header-note">INTERACTIVE<br>BIOLOGY LAB</span>
+  </header>
+  <div class="topbar">
     <div class="brand">
-      <div class="crest" id="crest"></div>
-      <h1>基因自由组合</h1>
-      <span class="mark">园记</span>
-      <div class="sub">人教版必修二</div>
-    </div>
-    <div class="tablist" role="tablist">
-      <button class="tab active" role="tab" data-tab="1" aria-selected="true">减数分裂</button>
-      <button class="tab" role="tab" data-tab="2" aria-selected="false">杂交棋盘</button>
-      <button class="tab" role="tab" data-tab="3" aria-selected="false">正推逆推</button>
+      <p class="eyebrow">MENDEL'S SECOND LAW / 自由组合定律</p>
+      <h1>基因的自由组合</h1>
+      <p class="hero-desc">从一个细胞出发，观察染色体如何分离，理解基因如何重新组合。</p>
     </div>
     <div class="tools">
-      <span class="teach-badge" id="hideBadge">教师隐藏中</span>
+      <span class="teach-badge" id="hideBadge">教师演示 · 答案已隐藏</span>
       <button class="iconbtn" id="fsBtn" title="全屏 (F)" aria-label="全屏">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-        <span>全屏</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>专注模式</span>
       </button>
     </div>
-  </header>
+  </div>
+  <nav class="chapter-nav" aria-label="实验模块">
+    <div class="tablist" role="tablist">
+      <button class="tab active" role="tab" data-tab="1" aria-selected="true"><span class="tab-number">01</span>减数分裂</button>
+      <button class="tab" role="tab" data-tab="2" aria-selected="false"><span class="tab-number">02</span>杂交棋盘</button>
+      <button class="tab" role="tab" data-tab="3" aria-selected="false"><span class="tab-number">03</span>正推逆推</button>
+    </div>
+    <p class="nav-note">观察过程 / 理解规律 / 验证结果</p>
+  </nav>
 
   <div class="workspace">
     <!-- TAB 1 -->
@@ -464,36 +598,38 @@ body.hide-ans .reveal-block{display:none}
         <div class="card stage-card">
           <div class="stage-head">
             <div>
-              <div class="kicker">YyRr · 一个精母细胞</div>
-              <h2>减数分裂与自由组合 <em>两种组合</em></h2>
+              <div class="kicker">细胞观察室 / YyRr · 2n = 4</div>
+              <h2>一次分裂，两种可能</h2>
+              <p class="stage-intro">选择一种组合，从复制前完整观察一次减数分裂。</p>
             </div>
-            <div class="orient">
-              <span class="lbl">减 I 后期组合</span>
-              <button class="obtn on" id="oriA" type="button" aria-pressed="true">组合方式1</button>
-              <button class="obtn" id="oriB" type="button" aria-pressed="false">组合方式2</button>
+            <div class="orient" role="group" aria-label="减 I 后期组合方式">
+              <span class="lbl">减 I 后期组合 · 点击从复制前重播</span>
+              <button class="obtn on" id="oriA" type="button" aria-pressed="true" aria-label="组合方式1"><span class="option-index">01</span><span class="option-copy">组合方式1<small>YR · yr</small></span></button>
+              <button class="obtn" id="oriB" type="button" aria-pressed="false" aria-label="组合方式2"><span class="option-index">02</span><span class="option-copy">组合方式2<small>Yr · yR</small></span></button>
             </div>
           </div>
           <p class="mobile-focus" id="mobileFocus"></p>
           <div class="meiosis-wrap">
-            <svg class="stage-svg" id="mei" viewBox="0 0 920 520" role="img" aria-label="自由组合减数分裂动态模拟"></svg>
+            <svg class="stage-svg" id="mei" viewBox="50 20 820 460" role="img" aria-label="自由组合减数分裂动态模拟"></svg>
           </div>
-          <p class="stage-key"><span>长染色体 Y / y · 颜色</span><span>短染色体 R / r · 形状</span></p>
+          <p class="stage-key"><span>Y / y · 种子颜色</span><span>R / r · 种子形状</span><span id="copyHint">复制前，每条染色体含一个对应基因</span></p>
           <div class="transport">
             <button class="playbtn" id="playBtn" aria-label="播放/暂停">
-              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="play-label" id="playLabel">开始观察</span>
             </button>
             <div class="slider-col">
               <div class="slider-row">
                 <input class="tl" id="tl" type="range" min="0" max="1000" value="0" aria-label="时间轴">
                 <div class="clock" id="clock">间期 G1<small>进度 0%</small></div>
+
+              </div>
+            </div>
                 <div class="speed" role="group" aria-label="播放速度">
                   <span class="slbl">速度</span>
                   <button type="button" class="sbtn on" data-speed="slow">慢</button>
                   <button type="button" class="sbtn" data-speed="std">标准</button>
                   <button type="button" class="sbtn" data-speed="fast">快</button>
                 </div>
-              </div>
-            </div>
           </div>
           <div class="stages" id="stages">
                 <button class="stg on" data-s="0">G1<br>复制前</button>
@@ -504,12 +640,9 @@ body.hide-ans .reveal-block{display:none}
           </div>
         </div>
         <div class="side">
-          <div class="card">
-            <div class="kicker">实质定义</div>
-            <p class="essence" id="essence">位于<strong>非同源染色体</strong>上的<strong>非等位基因</strong>，在减数分裂过程中，同源染色体上的等位基因分离的同时，非同源染色体上的非等位基因<strong>自由组合</strong>。</p>
-          </div>
-          <div class="card">
-            <div class="kicker">本步讲解</div>
+
+          <div class="card live-card">
+            <div class="kicker">当前观察 / 随动画更新</div>
             <h2 id="capTitle" style="font-size:17px;margin-top:4px">间期 G1</h2>
             <p class="explain" id="explain">初级精母细胞基因型 YyRr。两对同源染色体尚未复制：较长一对携带 Y / y，较短一对携带 R / r。</p>
             <div class="pillrow" id="pills"></div>
@@ -520,8 +653,12 @@ body.hide-ans .reveal-block{display:none}
             </div>
             <p class="basis" id="countScope">计数范围：本细胞（2n=4，复制前 G1）</p>
           </div>
-          <div class="card">
-            <div class="kicker">本细胞产物 · 切勿记错</div>
+          <div class="card law-card">
+            <div class="kicker">定律的实质</div>
+            <p class="essence" id="essence">位于<strong>非同源染色体</strong>上的<strong>非等位基因</strong>，在减数分裂过程中，同源染色体上的等位基因分离的同时，非同源染色体上的非等位基因<strong>自由组合</strong>。</p>
+          </div>
+          <div class="card products-card">
+            <div class="kicker">分裂的结果 / 配子组成</div>
             <p class="explain" style="margin-top:6px">一个精母细胞在一次减数分裂中，减 I 后期只采用<strong>一种</strong>组合方式，因此只产生<strong>2 种</strong>配子（各两个），不是直接产出 4 种。</p>
             <div class="gamete-sum" id="cellGametes"></div>
             <p class="basis" id="poolNote">大量细胞中组合方式1、2 等概率 → 四种配子 1:1:1:1。</p>
@@ -598,6 +735,7 @@ body.hide-ans .reveal-block{display:none}
       </div>
     </div>
   </div>
+  <footer class="lab-footer"><span>一生儿 · 让看不见的生命过程清晰可见</span><span>完全显性 · 两对基因独立遗传 · 不考虑交叉互换</span></footer>
 </div>
 <script>
 
@@ -712,8 +850,8 @@ function capsPath(len, thick){
 function drawCentromere(g, dark, rx=6.5, ry=4.8){
   el("ellipse", {cx:0,cy:0,rx,ry,fill:dark,stroke:"#fff","stroke-width":1}, g);
 }
-function badge(parent, x, y, letter, dark){
-  parent = el("g", {class:"allele-badge"}, parent);
+function badge(parent, x, y, letter, dark, variant=""){
+  parent = el("g", {class:"allele-badge"+(variant ? " "+variant : "")}, parent);
   el("circle", {cx:x,cy:y,r:9.5,fill:"#fff",stroke:dark,"stroke-width":1.6}, parent);
   el("text", {x, y, "text-anchor":"middle","dominant-baseline":"central","font-size":12,"font-weight":800,fill:dark,"font-family":'Source Han Sans SC, Noto Sans SC, PingFang SC, sans-serif'}, parent, letter);
 }
@@ -730,13 +868,22 @@ function drawX(parent, o){
     {dx:-ox, dy:-oy, angs:[-spread, 180-spread]},
     {dx: ox, dy: oy, angs:[ spread, 180+spread]}
   ];
-  sisters.forEach(sis=>{
+  sisters.forEach((sis,index)=>{
     const sg = el("g", {class:"sister", transform:`translate(${sis.dx} ${sis.dy})`}, g);
     sis.angs.forEach((ang, ai)=>{
       const ag = el("g", {transform:`rotate(${ang})`}, sg);
       el("path", {d:capsPath(arm, thick), fill:color, stroke:dark, "stroke-width":1, "stroke-linejoin":"round"}, ag);
-      if (allele && ai===0) badge(ag, 0, -arm*0.58, allele, dark);
+      if (allele && ai===0) badge(ag, 0, -arm*0.58, allele, dark, "chromatid-badge");
     });
+    // Keep one copy on each sister; phone labels sit apart and point to their loci.
+    if (allele){
+      const labels = el("g", {class:"mobile-sister-badge"}, sg);
+      const angle = sis.angs[0] * Math.PI / 180;
+      const bx = (index===0 ? -1 : 1) * 30, by = -arm*0.9-12;
+      el("line", {x1:Math.sin(angle)*arm*0.58, y1:-Math.cos(angle)*arm*0.58,
+        x2:bx, y2:by, stroke:dark, "stroke-width":2, "stroke-linecap":"round"}, labels);
+      badge(labels, bx, by, allele, dark);
+    }
     drawCentromere(sg, dark);
   });
   if (split<0.15) drawCentromere(g, dark, 7, 5.2);
@@ -1236,6 +1383,9 @@ function renderMei(){
   $("#mChr").textContent = ct.chr;
   $("#mCtd").textContent = ct.ctd;
   $("#countScope").textContent = ct.scope;
+  $("#copyHint").textContent = ct.ctd > 0
+    ? "复制后，两条姐妹染色单体各含一个相同基因"
+    : (stageAt(time).id === "gam" ? "姐妹染色单体已分开，分别进入配子" : "复制前，每条染色体含一个对应基因");
 
   const si = stageIndex(time);
   $$("#stages .stg").forEach((b,i)=>b.classList.toggle("on", i===si));
@@ -1263,7 +1413,7 @@ function renderMei(){
     else if (u < GAM_U.ana) sub = "减 II 后期";
     else sub = "配子形成";
   }
-  $("#clock").innerHTML = sub + "<small>进度 " + Math.round(time/10) + "% · 轴 " + Math.round(time) + "</small>";
+  $("#clock").innerHTML = sub + "<small>进度 " + Math.round(time/10) + "%</small>";
 }
 
 function setTime(t, opts){
@@ -1315,7 +1465,9 @@ function animateTo(target, durMs){
 }
 function playMei(){
   if (playing || tweening) return;
+  if (time >= 1000) setTime(0);
   playing = true;
+  $("#playLabel").textContent = "暂停观察";
   lastTs = 0;
   $("#playIcon").innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
   const loop = (ts)=>{
@@ -1334,6 +1486,7 @@ function playMei(){
 }
 function pauseMei(){
   playing = false;
+  $("#playLabel").textContent = time >= 1000 ? "重新观察" : (time > 0 ? "继续观察" : "开始观察");
   cancelAnimationFrame(raf);
   $("#playIcon").innerHTML = '<path d="M8 5v14l11-7z"/>';
 }
@@ -1362,7 +1515,8 @@ function setOrient(o){
   $("#oriB").classList.toggle("on", o==="B");
   $("#oriA").setAttribute("aria-pressed", o==="A" ? "true" : "false");
   $("#oriB").setAttribute("aria-pressed", o==="B" ? "true" : "false");
-  animateTo(STAGE_VIEW[3], 650);
+  setTime(0);
+  playMei();
 }
 $("#oriA").addEventListener("click", ()=>setOrient("A"));
 $("#oriB").addEventListener("click", ()=>setOrient("B"));
